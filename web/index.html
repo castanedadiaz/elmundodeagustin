@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Mundo de Agustín · Muy Pronto</title>
+  <meta name="description"
+    content="Un niño de piedra de San Agustín viaja en el tiempo y descubre un mundo lleno de música, amistad y naturaleza. Muy pronto en YouTube y Spotify." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #252830;
+      --muted: #5d6370;
+      --terracotta: #d95732;
+      --gold: #f0b429;
+      --blue: #465794;
+      --green: #4b8f5c;
+      --border: rgba(37, 40, 48, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 16px 20px 36px;
+      /* Fondo blanco puro */
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    #heroParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pill-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--terracotta);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      margin-bottom: 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.45);
+        opacity: 0.5;
+      }
+    }
+
+    /* Logo WebP optimizado y recortado al ras */
+    .logo-wrap {
+      width: min(860px, 95vw);
+      margin: 0 auto 12px;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Agustín 3D real interactivo */
+    .agus-3d-stage {
+      position: relative;
+      width: 175px;
+      margin: 4px auto 12px;
+      perspective: 700px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .agus-tilt {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 291 / 466;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      animation: idleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes idleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .agus-tilt img.agus-body {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 16px 22px rgba(45, 42, 36, 0.16));
+    }
+
+    /* Ojos reales superpuestos sobre las cuencas 3D exactas */
+    .eye-socket {
+      position: absolute;
+      width: 17.5%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .eye-left {
+      left: 31.1%;
+      top: 25.64%;
+    }
+
+    .eye-right {
+      left: 67.87%;
+      top: 25.54%;
+    }
+
+    .pupil {
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      left: 20%;
+      top: 20%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2a2c32 0%, #0d0e11 72%);
+      transition: transform 0.08s ease-out;
+    }
+
+    .pupil::after {
+      content: "";
+      position: absolute;
+      width: 30%;
+      height: 30%;
+      left: 18%;
+      top: 16%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .eyelid {
+      position: absolute;
+      inset: -12%;
+      background: #aca79f;
+      border-radius: 50%;
+      transform: translateY(-105%);
+      transition: transform 0.09s ease-in-out;
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .agus-3d-stage.blinking .eyelid {
+      transform: translateY(0%);
+    }
+
+    .agus-3d-stage.happy .agus-tilt {
+      animation: happyHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes happyHop {
+      0% {
+        transform: scale(1) translateY(0);
+      }
+
+      45% {
+        transform: scale(1.07, 0.96) translateY(-14px);
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .agus-bubble {
+      display: inline-block;
+      min-height: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .hero-lead {
+      max-width: 560px;
+      font-size: 17px;
+      color: #4b505c;
+      margin: 0 auto 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(217, 87, 50, 0.28);
+    }
+
+    .btn-sound {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--terracotta);
+      border-radius: 2px;
+      transition: height 0.12s ease;
+    }
+
+    .btn-sound.playing .eq-bars span {
+      animation: eqBounce 0.6s ease-in-out infinite alternate;
+    }
+
+    .btn-sound.playing .eq-bars span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .btn-sound.playing .eq-bars span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .btn-sound.playing .eq-bars span:nth-child(4) {
+      animation-delay: 0.08s;
+    }
+
+    @keyframes eqBounce {
+      from {
+        height: 4px;
+      }
+
+      to {
+        height: 14px;
+      }
+    }
+
+    /* ================= HISTORIA EN SCROLL ================= */
+    .journey {
+      position: relative;
+      height: 250vh;
+      background: linear-gradient(180deg, #ffffff 0%, #eef3e9 45%, #e2edd9 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .journey-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+
+    @media (max-width: 840px) {
+      .journey-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    .scene-window {
+      position: relative;
+      height: 390px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 54px rgba(34, 48, 36, 0.12);
+      background: linear-gradient(180deg, #d8e5ea 0%, #edf1e4 62%, #d8e5cf 100%);
+    }
+
+    @media (max-width: 840px) {
+      .scene-window {
+        height: 290px;
+      }
+    }
+
+    .scene-sky-glow {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      right: 10%;
+      top: 8%;
+      background: radial-gradient(circle, rgba(240, 180, 41, 0.65) 0%, rgba(240, 180, 41, 0) 70%);
+      pointer-events: none;
+    }
+
+    .scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Agustín real descendiendo por la escalera de piedra */
+    .traveler-real {
+      position: absolute;
+      width: 78px;
+      left: 0;
+      top: 0;
+      transform-origin: bottom center;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
+      will-change: transform;
+    }
+
+    @media (max-width: 840px) {
+      .traveler-real {
+        width: 58px;
+      }
+    }
+
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .story-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .chapter-beat {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      padding: 18px 22px;
+      opacity: 0.4;
+      transform: translateY(8px);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chapter-beat.active {
+      opacity: 1;
+      transform: translateY(0);
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(240, 180, 41, 0.6);
+      box-shadow: 0 14px 30px rgba(38, 41, 48, 0.06);
+    }
+
+    .chapter-beat h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--terracotta);
+    }
+
+    .chapter-beat p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* ================= LO QUE VIENE (SIN TIENDA) ================= */
+    .upcoming {
+      padding: 72px 0 72px;
+      background: #ffffff;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: 30px;
+      margin: 0 0 8px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 740px) {
+      .platforms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .platform-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.07);
+    }
+
+    .platform-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .tag-yt {
+      background: rgba(217, 87, 50, 0.12);
+      color: var(--terracotta);
+    }
+
+    .tag-sp {
+      background: rgba(75, 143, 92, 0.14);
+      color: var(--green);
+    }
+
+    .platform-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .platform-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Banner final con Agustín pensando real */
+    .ep1-teaser {
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 680px) {
+      .ep1-teaser {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .ep1-teaser img {
+      width: 132px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.12));
+    }
+
+    .ep1-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ep1-teaser h3 {
+      margin: 4px 0 8px;
+      font-size: 21px;
+    }
+
+    .ep1-teaser p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 34px 20px 52px;
+      color: var(--muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="heroParticles"></canvas>
+
+    <div class="hero-inner">
+      <div class="logo-wrap">
+        <img src="assets/logo.webp" alt="El mundo de Agustín" />
+      </div>
+
+      <!-- Imagen REAL 3D de Agustín con seguimiento de ojos + parpadeo + tilt 3D -->
+      <div class="agus-3d-stage" id="agusStage" title="Mové el mouse o haceme clic">
+        <div class="agus-tilt" id="agusTilt">
+          <img class="agus-body" src="assets/agus-frente-sclera.png" alt="Agustín" draggable="false" />
+          <div class="eye-socket eye-left">
+            <div class="pupil" id="pupilLeft"></div>
+            <div class="eyelid"></div>
+          </div>
+          <div class="eye-socket eye-right">
+            <div class="pupil" id="pupilRight"></div>
+            <div class="eyelid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agus-bubble" id="agusBubble">Mové el cursor y Agustín te sigue con la mirada · Hacé clic para saludar
+      </div>
+
+      <p class="hero-lead">
+        Un pequeño viajero de piedra despierta lejos de su tiempo y descubre un mundo nuevo lleno de música, gatitos
+        curiosos y aventuras sin prisa.
+      </p>
+
+      <div class="pill-soon"><span class="dot"></span> Muy pronto · Temporada 1</div>
+    </div>
+  </section>
+
+  <!-- VIAJE EN SCROLL (comentado por ahora)
+  <section class="journey" id="historia">
+    <div class="journey-sticky">
+      <div class="wrap">
+        <div class="journey-grid">
+          <div class="scene-window" id="sceneWindow">
+            <div class="scene-sky-glow" id="sunGlow"></div>
+            <svg class="scene-svg" viewBox="0 0 600 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path id="mountainsBack" d="M0 240 Q140 160 280 225 T600 205 L600 400 L0 400 Z" fill="#c7d6c3" />
+              <path d="M0 135 H140 V185 H245 V235 H350 V285 H455 V330 H600 V400 H0 Z" fill="#9c968d" />
+              <path
+                d="M0 135 H140 V143 H0 Z M140 185 H245 V193 H140 Z M245 235 H350 V243 H245 Z M350 285 H455 V293 H350 Z M455 330 H600 V338 H455 Z"
+                fill="#bcb6ac" />
+              <ellipse cx="520" cy="332" rx="95" ry="22" fill="#4b8f5c" />
+              <ellipse cx="475" cy="334" rx="45" ry="13" fill="#63ab74" />
+              <circle cx="562" cy="298" r="24" fill="#3f7d4f" />
+              <circle cx="536" cy="306" r="18" fill="#5aa16b" />
+            </svg>
+            <img class="traveler-real" id="travelerReal" src="assets/agus-frente.png" alt="Agustín viajando" />
+          </div>
+
+          <div class="story-stack">
+            <div class="story-eyebrow">La historia</div>
+            <div class="chapter-beat active" data-beat="0">
+              <h3>Un guardián antiguo en un mundo nuevo</h3>
+              <p>Inspirado en las estatuas de San Agustín, Agustín cruza el tiempo y aparece en medio de una selva donde
+                todo es un misterio.</p>
+            </div>
+            <div class="chapter-beat" data-beat="1">
+              <h3>El poder de la curiosidad tranquila</h3>
+              <p>Con la ayuda de Popi y una pandilla de amigos, aprende a escuchar, sentir el ritmo y descubrir la magia
+                detrás de lo cotidiano.</p>
+            </div>
+            <div class="chapter-beat" data-beat="2">
+              <h3>Historias contadas desde el sonido</h3>
+              <p>Sin diálogos acelerados ni sobreestimulación: música original, foley artesanal y narración producida
+                por <strong>Amaca</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- YOUTUBE & SPOTIFY (comentado por ahora)
+  <section class="upcoming" id="donde-encontrarnos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Dónde nos vamos a encontrar</h2>
+        <p>Episodios cortos para mirar en familia y cuentos sonoros para escuchar en cualquier momento.</p>
+      </div>
+
+      <div class="platforms-grid">
+        <article class="platform-card">
+          <span class="platform-tag tag-yt">YouTube</span>
+          <h3>Capítulos animados cortos</h3>
+          <p>Historias visuales de 1 a 2 minutos con estética artesanal 3D, ritmo calmo y humor tierno para los más
+            chicos.</p>
+        </article>
+
+        <article class="platform-card">
+          <span class="platform-tag tag-sp">Spotify · Amaca</span>
+          <h3>Música y cuentos narrados</h3>
+          <p>Las bandas sonoras originales y versiones en audio inmersivo para escuchar antes de dormir o en viaje.</p>
+        </article>
+      </div>
+
+      <div class="ep1-teaser">
+        <img src="assets/agus-pensando.png" alt="Agustín pensando curioso" />
+        <div>
+          <span class="ep1-badge">Primer estreno en producción</span>
+          <h3>Capítulo 1: "Agustín y el instrumento misterioso"</h3>
+          <p>Agustín encuentra algo de madera con cuerdas que jamás había visto en su vida... y alguien lo observa en
+            silencio desde los helechos. Muy pronto disponible acá.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <footer>
+    © <span id="year"></span> El Mundo de Agustín · elmundodeagustin.com · Música y diseño sonoro por Amaca
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ================= 1. PARTÍCULAS DORADAS EN CANVAS =================
+    const canvas = document.getElementById("heroParticles");
+    const ctx = canvas.getContext("2d");
+    let cw, ch;
+    const mouse = { x: -999, y: -999 };
+    const motes = [];
+
+    function resizeCanvas() {
+      cw = canvas.width = canvas.offsetWidth;
+      ch = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 34; i++) {
+      motes.push({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: 1.5 + Math.random() * 2.8,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.15 - Math.random() * 0.3,
+        alpha: 0.25 + Math.random() * 0.45,
+        hue: Math.random() > 0.35 ? "240, 180, 41" : "217, 87, 50"
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, cw, ch);
+      for (const m of motes) {
+        // Repulsión suave al pasar el mouse
+        const dx = m.x - mouse.x;
+        const dy = m.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 0) {
+          m.x += (dx / dist) * 1.4;
+          m.y += (dy / dist) * 1.4;
+        }
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.y < -10) { m.y = ch + 10; m.x = Math.random() * cw; }
+        if (m.x < -10) m.x = cw + 10;
+        if (m.x > cw + 10) m.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${m.hue}, ${m.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ================= 2. AGUSTÍN 3D REAL SIGUIENDO EL MOUSE =================
+    const agusStage = document.getElementById("agusStage");
+    const agusTilt = document.getElementById("agusTilt");
+    const pupilLeft = document.getElementById("pupilLeft");
+    const pupilRight = document.getElementById("pupilRight");
+    const agusBubble = document.getElementById("agusBubble");
+
+    const phrases = [
+      "¡Hola! Qué raro es este mundo nuevo...",
+      "¿Escuchaste eso? ¡Suena como una guitarra!",
+      "Popi dice que pronto estrenamos el Capítulo 1.",
+      "¡Nos vemos muy pronto en YouTube y Spotify!"
+    ];
+    let phraseIdx = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      const heroRect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - heroRect.left;
+      mouse.y = e.clientY - heroRect.top;
+
+      const rect = agusStage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.28;
+      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 320));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 320));
+
+      // Pupilas reales dentro de las cuencas
+      const px = (nx * 4.5).toFixed(1);
+      const py = (ny * 3.8).toFixed(1);
+      pupilLeft.style.transform = `translate(${px}px, ${py}px)`;
+      pupilRight.style.transform = `translate(${px}px, ${py}px)`;
+
+      // Inclinación 3D sutil del muñeco hacia el cursor
+      agusTilt.style.transform = `rotateY(${(nx * 10).toFixed(1)}deg) rotateX(${(-ny * 7).toFixed(1)}deg)`;
+    });
+
+    // Parpadeo orgánico
+    setInterval(() => {
+      agusStage.classList.add("blinking");
+      setTimeout(() => agusStage.classList.remove("blinking"), 130);
+    }, 3900);
+
+    // Clic -> saltito + chispitas + frase
+    agusStage.addEventListener("click", () => {
+      agusStage.classList.remove("happy");
+      void agusStage.offsetWidth;
+      agusStage.classList.add("happy");
+
+      agusBubble.textContent = phrases[phraseIdx % phrases.length];
+      agusBubble.style.color = "var(--terracotta)";
+      phraseIdx++;
+
+      // Soltar unas motas doradas alrededor de Agustín
+      const rect = agusStage.getBoundingClientRect();
+      const heroRect = canvas.getBoundingClientRect();
+      const bx = rect.left - heroRect.left + rect.width / 2;
+      const by = rect.top - heroRect.top + rect.height * 0.4;
+      for (let i = 0; i < 6; i++) {
+        motes.push({
+          x: bx + (Math.random() - 0.5) * 40,
+          y: by + (Math.random() - 0.5) * 40,
+          r: 2.5 + Math.random() * 2.5,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: -1.2 - Math.random() * 1.5,
+          alpha: 0.9,
+          hue: "240, 180, 41"
+        });
+      }
+      if (motes.length > 60) motes.splice(0, motes.length - 45);
+    });
+
+    // ================= 3. SCROLL: BAJADA DE ESCALERA CON AGUSTÍN REAL =================
+    const journey = document.getElementById("historia");
+    const sceneWindow = document.getElementById("sceneWindow");
+    const travelerReal = document.getElementById("travelerReal");
+    const sunGlow = document.getElementById("sunGlow");
+    const mountainsBack = document.getElementById("mountainsBack");
+    const beats = document.querySelectorAll(".chapter-beat");
+
+    function updateJourney() {
+      const rect = journey.getBoundingClientRect();
+      const total = journey.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const p = Math.max(0, Math.min(1, -rect.top / total));
+
+      const sw = sceneWindow.offsetWidth;
+      const sh = sceneWindow.offsetHeight;
+      const tw = travelerReal.offsetWidth;
+      const th = travelerReal.offsetHeight || tw * 1.6;
+
+      // Posición proporcional sobre los escalones del viewBox (600x400)
+      const startX = sw * 0.09;
+      const endX = sw * 0.72;
+      const startY = sh * (135 / 400) - th;
+      const endY = sh * (330 / 400) - th;
+
+      const x = startX + p * (endX - startX);
+      const stepBounce = Math.abs(Math.sin(p * Math.PI * 4)) * -12;
+      const y = startY + p * (endY - startY) + stepBounce;
+      const tilt = Math.sin(p * Math.PI * 8) * 3.5;
+
+      travelerReal.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+      sunGlow.style.opacity = (0.35 + p * 0.65).toFixed(2);
+      mountainsBack.setAttribute("transform", `translate(${(-p * 24).toFixed(1)}, 0)`);
+
+      const activeIdx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+      beats.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+    }
+
+    if (journey && sceneWindow && travelerReal) {
+      window.addEventListener("scroll", updateJourney, { passive: true });
+      window.addEventListener("resize", updateJourney);
+      updateJourney();
+    }
+
+    // ================= 4. ADELANTO SONORO CON VISUALIZADOR =================
+    const soundBtn = document.getElementById("soundBtn");
+    const soundLabel = document.getElementById("soundLabel");
+    let playingTimeout;
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", () => {
+        // Tip Amaca: cuando tengas tu MP3 real, reemplazá este bloque por new Audio('assets/adelanto.mp3').play()
+        const actx = new (window.AudioContext || window.webkitAudioContext)();
+        const melody = [261.63, 329.63, 392.0, 440.0, 523.25, 392.0, 329.63, 523.25];
+        soundBtn.classList.add("playing");
+        soundLabel.textContent = "Sonando adelanto...";
+
+        melody.forEach((freq, i) => {
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          const start = actx.currentTime + i * 0.22;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.14, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.52);
+          osc.connect(gain).connect(actx.destination);
+          osc.start(start);
+          osc.stop(start + 0.56);
+        });
+
+        clearTimeout(playingTimeout);
+        playingTimeout = setTimeout(() => {
+          soundBtn.classList.remove("playing");
+          soundLabel.textContent = "Escuchar adelanto · Amaca";
+        }, melody.length * 220 + 400);
+      });
+    }
+  </script>
+</body>
+
+</html>

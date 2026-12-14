@@ -1,0 +1,14 @@
+# Local production sheets & heavy raw assets (not deployed)
+season_1/
+raw_assets/
+
+# Editor & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python / env
+.env
+__pycache__/
+*.pyc
+.venv/
