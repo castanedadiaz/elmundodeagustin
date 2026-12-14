@@ -4,9 +4,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Mundo de Agustín · Muy Pronto</title>
+  <title>El Mundo de Agustín · Serie animada infantil · Muy pronto</title>
   <meta name="description"
-    content="Un niño de piedra de San Agustín viaja en el tiempo y descubre un mundo lleno de música, amistad y naturaleza. Muy pronto en YouTube y Spotify." />
+    content="Serie animada infantil: Agustín, un niño de piedra inspirado en las estatuas de San Agustín (Colombia), viaja en el tiempo y descubre un mundo lleno de música y amistad. Muy pronto en YouTube y Spotify." />
+  <link rel="canonical" href="https://elmundodeagustin.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Iconos -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="El Mundo de Agustín" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:url" content="https://elmundodeagustin.com/" />
+  <meta property="og:title" content="El Mundo de Agustín · Muy pronto" />
+  <meta property="og:description" content="Un pequeño viajero de piedra descubre un mundo nuevo lleno de música, gatitos curiosos y aventuras sin prisa." />
+  <meta property="og:image" content="https://elmundodeagustin.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Logo de El Mundo de Agustín con Agustín, un niño de piedra con vincha precolombina" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="El Mundo de Agustín · Muy pronto" />
+  <meta name="twitter:description" content="Un pequeño viajero de piedra descubre un mundo nuevo lleno de música, gatitos curiosos y aventuras sin prisa." />
+  <meta name="twitter:image" content="https://elmundodeagustin.com/assets/og-image.jpg" />
+
+  <!-- Performance: el logo es el LCP -->
+  <link rel="preload" as="image" href="/assets/logo.webp" type="image/webp" fetchpriority="high" />
+
+  <!-- Datos estructurados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://elmundodeagustin.com/#website",
+        "url": "https://elmundodeagustin.com/",
+        "name": "El Mundo de Agustín",
+        "inLanguage": "es"
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "@id": "https://elmundodeagustin.com/#series",
+        "name": "El Mundo de Agustín",
+        "description": "Serie animada infantil sobre Agustín, un niño de piedra inspirado en las estatuas de San Agustín (Huila, Colombia), que viaja en el tiempo y descubre un mundo nuevo junto a su amigo Popi.",
+        "genre": ["Animación", "Infantil", "Música"],
+        "inLanguage": "es",
+        "audience": { "@type": "PeopleAudience", "suggestedMinAge": 2, "suggestedMaxAge": 8 },
+        "image": "https://elmundodeagustin.com/assets/og-image.jpg",
+        "url": "https://elmundodeagustin.com/",
+        "productionCompany": { "@type": "Organization", "name": "Amaca" }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -607,19 +665,20 @@
 
 <body>
 
+  <main>
   <!-- HERO -->
   <section class="hero">
     <canvas id="heroParticles"></canvas>
 
     <div class="hero-inner">
-      <div class="logo-wrap">
-        <img src="assets/logo.webp" alt="El mundo de Agustín" />
-      </div>
+      <h1 class="logo-wrap">
+        <img src="assets/logo.webp" alt="El mundo de Agustín" width="1400" height="341" fetchpriority="high" />
+      </h1>
 
       <!-- Imagen REAL 3D de Agustín con seguimiento de ojos + parpadeo + tilt 3D -->
       <div class="agus-3d-stage" id="agusStage" title="Mové el mouse o haceme clic">
         <div class="agus-tilt" id="agusTilt">
-          <img class="agus-body" src="assets/agus-frente-sclera.png" alt="Agustín" draggable="false" />
+          <img class="agus-body" src="assets/agus-frente-sclera.png" alt="Agustín, niño de piedra con vincha roja precolombina y overol azul" width="291" height="466" draggable="false" />
           <div class="eye-socket eye-left">
             <div class="pupil" id="pupilLeft"></div>
             <div class="eyelid"></div>
@@ -631,7 +690,7 @@
         </div>
       </div>
 
-      <div class="agus-bubble" id="agusBubble">Mové el cursor y Agustín te sigue con la mirada · Hacé clic para saludar
+      <div class="agus-bubble" id="agusBubble">Agustín te sigue con la mirada · Tocalo para saludar
       </div>
 
       <p class="hero-lead">
@@ -723,6 +782,8 @@
     </div>
   </section>
   -->
+
+  </main>
 
   <footer>
     © <span id="year"></span> El Mundo de Agustín · elmundodeagustin.com · Música y diseño sonoro por Amaca
@@ -820,6 +881,13 @@
     });
 
     // Parpadeo orgánico
+    // Soporte táctil: en celular los ojos siguen el dedo
+    const forwardTouch = (e) => {
+      const t = e.touches[0];
+      if (t) window.dispatchEvent(new MouseEvent("mousemove", { clientX: t.clientX, clientY: t.clientY }));
+    };
+    window.addEventListener("touchstart", forwardTouch, { passive: true });
+    window.addEventListener("touchmove", forwardTouch, { passive: true });
     setInterval(() => {
       agusStage.classList.add("blinking");
       setTimeout(() => agusStage.classList.remove("blinking"), 130);
